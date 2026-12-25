@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# project
+.DS_Store
+logs/
+notebook/data.csv
