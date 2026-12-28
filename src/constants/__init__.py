@@ -35,3 +35,15 @@ DATA_TRANSFORMATION_DIR_NAME: str = "data_transformation"
 DATA_TRANSFORMATION_TRANSFORMED_DATA_DIR: str = "transformed"
 DATA_TRANSFORMATION_TRANSFORMED_OBJECT_DIR: str = "transformed_object"
 
+
+# ---- model trainer ----
+MODEL_FILE_NAME: str = "model.pkl"
+MODEL_TRAINER_DIR_NAME: str = "model_trainer"
+MODEL_TRAINER_TRAINED_MODEL_DIR: str = "trained_model"
+MODEL_TRAINER_EXPECTED_SCORE: float = 0.3   # minimum TEST F1; provisional, we set it properly after the first honest run
+MODEL_TRAINER_N_ESTIMATORS: int = 200
+MODEL_TRAINER_MIN_SAMPLES_SPLIT: int = 7
+MODEL_TRAINER_MIN_SAMPLES_LEAF: int = 6
+MODEL_TRAINER_MAX_DEPTH: int = 10
+MODEL_TRAINER_CRITERION: str = "entropy"
+MODEL_TRAINER_RANDOM_STATE: int = 101
