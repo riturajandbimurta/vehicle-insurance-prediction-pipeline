@@ -58,3 +58,8 @@ REGION_NAME = "us-east-1"
 # ---- model evaluation / pusher ----
 MODEL_EVALUATION_CHANGED_THRESHOLD_SCORE: float = 0.02
 MODEL_BUCKET_NAME: str = "bimurta-vehicle-insurance-models"
+
+
+# ---- app ----
+APP_HOST: str = "127.0.0.1"   # only this Mac can open it
+APP_PORT: int = 8000          # 5000 is taken by macOS AirPlay Receiver

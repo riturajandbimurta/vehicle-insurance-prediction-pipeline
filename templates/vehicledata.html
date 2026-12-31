@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Insurance Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>Vehicle Insurance Interest</h1>
+        <p class="sub">Will this customer be interested in vehicle insurance?</p>
+
+        <form method="post" action="/">
+            <label>Gender <span>0 = Female, 1 = Male</span>
+                <input type="number" name="Gender" min="0" max="1" required></label>
+
+            <label>Age
+                <input type="number" name="Age" min="18" max="100" required></label>
+
+            <label>Driving licence <span>0 = No, 1 = Yes</span>
+                <input type="number" name="Driving_License" min="0" max="1" required></label>
+
+            <label>Region code
+                <input type="number" step="1" name="Region_Code" min="0" required></label>
+
+            <label>Previously insured <span>0 = No, 1 = Yes</span>
+                <input type="number" name="Previously_Insured" min="0" max="1" required></label>
+
+            <label>Annual premium
+                <input type="number" step="0.01" name="Annual_Premium" min="0" required></label>
+
+            <label>Policy sales channel
+                <input type="number" step="1" name="Policy_Sales_Channel" min="0" required></label>
+
+            <label>Vintage <span>days as a customer</span>
+                <input type="number" name="Vintage" min="0" required></label>
+
+            <label>Vehicle age &lt; 1 year <span>0 or 1</span>
+                <input type="number" name="Vehicle_Age_lt_1_Year" min="0" max="1" required></label>
+
+            <label>Vehicle age &gt; 2 years <span>0 or 1 (1–2 years = 0 in both)</span>
+                <input type="number" name="Vehicle_Age_gt_2_Years" min="0" max="1" required></label>
+
+            <label>Vehicle damaged before <span>0 = No, 1 = Yes</span>
+                <input type="number" name="Vehicle_Damage_Yes" min="0" max="1" required></label>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if context %}
+        <div class="result {{ 'yes' if context == 'Response-Yes' else 'no' }}">{{ context }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
