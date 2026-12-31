@@ -32,3 +32,18 @@ class ClassificationMetricArtifact:    # must come BEFORE ModelTrainerArtifact
 class ModelTrainerArtifact:
     trained_model_file_path: str
     metric_artifact: ClassificationMetricArtifact
+    
+
+
+@dataclass
+class ModelEvaluationArtifact:
+    is_model_accepted: bool
+    changed_f1: float              # new F1 − old F1
+    s3_model_path: str
+    trained_model_path: str        # the pusher uploads this file
+
+
+@dataclass
+class ModelPusherArtifact:
+    bucket_name: str
+    s3_model_path: str

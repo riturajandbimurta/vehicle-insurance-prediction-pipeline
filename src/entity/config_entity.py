@@ -15,6 +15,8 @@ from src.constants import (
     DATA_VALIDATION_DIR_NAME,
     DATA_VALIDATION_REPORT_FILE_NAME,
     FILE_NAME,
+    MODEL_BUCKET_NAME,
+    MODEL_EVALUATION_CHANGED_THRESHOLD_SCORE,
     MODEL_FILE_NAME,
     MODEL_TRAINER_CRITERION,
     MODEL_TRAINER_DIR_NAME,
@@ -82,3 +84,16 @@ class ModelTrainerConfig:
     _max_depth: int = MODEL_TRAINER_MAX_DEPTH
     _criterion: str = MODEL_TRAINER_CRITERION
     _random_state: int = MODEL_TRAINER_RANDOM_STATE
+
+
+@dataclass
+class ModelEvaluationConfig:
+    changed_threshold_score: float = MODEL_EVALUATION_CHANGED_THRESHOLD_SCORE   # 0.02
+    bucket_name: str = MODEL_BUCKET_NAME
+    s3_model_key_path: str = MODEL_FILE_NAME                                    # "model.pkl" inside the bucket
+
+
+@dataclass
+class ModelPusherConfig:
+    bucket_name: str = MODEL_BUCKET_NAME
+    s3_model_key_path: str = MODEL_FILE_NAME
