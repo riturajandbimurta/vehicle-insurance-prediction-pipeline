@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+.env
+artifact
+logs
+notebook
+**/__pycache__
+*.egg-info
+template.py
+demo.py
+.DS_Store

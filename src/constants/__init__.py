@@ -61,5 +61,5 @@ MODEL_BUCKET_NAME: str = "bimurta-vehicle-insurance-models"
 
 
 # ---- app ----
-APP_HOST: str = "127.0.0.1"   # only this Mac can open it
+APP_HOST: str = os.getenv("APP_HOST", "127.0.0.1")   # Mac: 127.0.0.1 | Docker sets APP_HOST=0.0.0.0
 APP_PORT: int = 8000          # 5000 is taken by macOS AirPlay Receiver
