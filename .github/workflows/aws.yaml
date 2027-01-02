@@ -1,0 +1,16 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest          # a fresh Linux machine from GitHub, free
+    steps:
+      - uses: actions/checkout@v4   # download your repo onto it
+      - uses: astral-sh/setup-uv@v5 # install uv (it reads .python-version → Python 3.10)
+        with:
+          enable-cache: true        # reuse downloaded packages on the next run → faster
+      - run: uv sync --frozen       # install deps from uv.lock (dev group included → pytest)
+      - run: uv run pytest -q       # run the 6 tests; if any fail, the job goes red ❌
