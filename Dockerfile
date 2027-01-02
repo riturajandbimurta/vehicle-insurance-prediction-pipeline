@@ -7,11 +7,11 @@ WORKDIR /app
 
 # 1) dependencies first → cached until pyproject.toml / uv.lock change
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-install-project
+RUN uv sync --frozen --no-dev --no-install-project
 
 # 2) then the code
 COPY . .
-RUN uv sync --frozen
+RUN uv sync --frozen --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH" \
     APP_HOST=0.0.0.0 \
